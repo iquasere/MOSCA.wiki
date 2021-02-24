@@ -1,6 +1,5 @@
-## Base arguments for running MOSCA
+MOSCA offers many options for customizing its workflow. This customization is set through its two configuration files: the _config_ file, with configurations impacting the entire workflow, and the _experiments_ file, which contains metadata that is applied for each input dataset.
 
-MOSCA accepts input from a config file, in either JSON or YAML format.
 This repo has an available [config file](https://github.com/iquasere/MOSCA/blob/development/config/config.json), 
 which can be used for MOSCA as follows:
 ```
