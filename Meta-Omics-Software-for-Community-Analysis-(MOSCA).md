@@ -1,5 +1,3 @@
-# Meta-Omics Software for Community Analysis (MOSCA)
-
 **MOSCA** (portuguese for fly) is a pipeline designed for performing metagenomics (MG) and metatranscriptomics (MT) integrated data analyses, in a mostly local and fully automated workflow.
 
 ## Features
