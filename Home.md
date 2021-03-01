@@ -1,7 +1,7 @@
 This is the homepage of MOSCA's wiki!
 
-| Project and community | Installing MOSCA | Parameters of MOSCA | Partial runs | Technical documentation |
+| Project and community | Installing and running MOSCA | Parameters of MOSCA | Partial runs | Technical documentation |
 |---|---|---|---|---|
 | <img src="https://github.com/iquasere/MOSCA/blob/master/wiki/community-icon.png" width="150"> | <img src="https://github.com/iquasere/MOSCA/blob/master/wiki/unpacking-icon.png" width="350"> | <img src="https://github.com/iquasere/MOSCA/blob/master/wiki/gear-icon.png" width="150"> | <img src="https://github.com/iquasere/MOSCA/blob/master/wiki/parts-icon.png" width="150"> | <img src="https://github.com/iquasere/MOSCA/blob/master/wiki/technical-icon.png" width="150"> |
-| [Project and community](https://github.com/iquasere/MOSCA/wiki/Project-and-community) | [Installing MOSCA](https://github.com/iquasere/MOSCA/wiki/Installing-MOSCA) | [Parameters of MOSCA](https://github.com/iquasere/MOSCA/wiki/Parameters-of-MOSCA) | [Partial runs](https://github.com/iquasere/MOSCA/wiki/Partial-runs) | [Technical documentation](https://github.com/iquasere/MOSCA/wiki/Technical-documentation) |
+| [Project and community](https://github.com/iquasere/MOSCA/wiki/Project-and-community) | [Installing MOSCA](https://github.com/iquasere/MOSCA/wiki/Installing-and-running-MOSCA) | [Parameters of MOSCA](https://github.com/iquasere/MOSCA/wiki/Parameters-of-MOSCA) | [Partial runs](https://github.com/iquasere/MOSCA/wiki/Partial-runs) | [Technical documentation](https://github.com/iquasere/MOSCA/wiki/Technical-documentation) |
 | About the MOSCA project, and how you can help improve it! | Instructions on installing MOSCA | Parameters and metadata for customizing MOSCA's analyses                          | Instructions for running just some parts of MOSCA | Technical aspects of metagenomics, metatranscriptomics and metaproteomics analyses |
