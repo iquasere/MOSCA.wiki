@@ -1,6 +1,8 @@
 MOSCA offers many options for customizing its workflow. This customization is set through its two configuration files: the _config_ file, with configurations impacting the entire workflow, and the _experiments_ file, which contains metadata that is applied for each input dataset.
 
-This repo has an available [config file](https://github.com/iquasere/MOSCA/blob/development/config/config.json), 
+This configuration is primarily set through [MOSGUITO](https://iquasere.github.io/MOSGUITO/).
+
+This repo has also available a [config file](https://github.com/iquasere/MOSCA/blob/development/config/config.json), 
 which can be used for MOSCA as follows:
 ```
 python mosca.py --configfile config.json
