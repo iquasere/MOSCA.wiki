@@ -5,12 +5,11 @@ The suggested installation method for MOSCA is compiling it from source code. To
 git clone https://github.com/iquasere/MOSCA.git
 bash MOSCA/workflow/envs/install.bash
 ```
-These commands require ```git``` and ```conda``` available in the system. To check if the installation was successful, run
+These commands require ```git``` and ```conda``` available in the system. **Do note that the installation script will install mamba on your current environment, which shouldn't be a problem, as it is a superior installation software to conda.** To check if the installation was successful, run
 ```
 mosca.py --version
 ```
 If that command is over without error, you have successfully installed MOSCA!
-
 
 ## Using docker 
 
