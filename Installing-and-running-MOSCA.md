@@ -26,7 +26,7 @@ docker pull iquasere/mosca
 
 ## Bioconda
 
-The primary installation distribution for MOSCA was the Bioconda package. To use MOSCA through Bioconda, an environment must be created containing all its dependencies. Create the environment and install MOSCA with 
+The primary installation distribution for MOSCA used to be the Bioconda package. The most recent version of MOSCA in Bioconda does not provide the functionalities added to the tool since it last could be updated there. To use MOSCA through Bioconda, an environment must be created containing all its dependencies, with 
 ```
 conda create -n mosca -c conda-forge -c bioconda -c anaconda mosca
 ```
@@ -37,7 +37,7 @@ conda activate mosca
 
 ### Installation with Mamba
 
-Because the conda solver may often not be capable of solving conflicts, installation with ```mamba``` may be necessary. Install MOSCA as following
+Because the conda solver may often not be capable of solving conflicts, installation with ```mamba``` may be necessary. Install MOSCA from Bioconda with mamba as following
 ```
 conda install -c conda-forge mamba
 mamba install mosca -c conda-forge -c bioconda -c anaconda
