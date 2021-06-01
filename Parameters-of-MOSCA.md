@@ -5,7 +5,7 @@ This configuration is primarily set through [MOSGUITO](https://iquasere.github.i
 This repo has also available a [config file](https://github.com/iquasere/MOSCA/blob/development/config/config.json), 
 which can be used for MOSCA as follows:
 ```
-python mosca.py --configfile config.json
+mosca.py --configfile config.json
 ```
 The config file allows to customize MOSCA's workflow, but for the convenience of users, many typical decisions in MG and
 MT workflow are already automized. The customization, therefore, is only related to steps that are not yet well established
