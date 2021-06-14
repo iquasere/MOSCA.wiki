@@ -6,7 +6,7 @@ wget https://github.com/iquasere/MOSCA/archive/refs/tags/X.X.X.zip
 unzip X.X.X.zip
 bash MOSCA-X.X.X/workflow/envs/install.bash
 ```
-where ```X.X.X``` should be substituted by the version of MOSCA you intend to run (latest is ```1.3.6```, check them [here](https://github.com/iquasere/MOSCA/releases)). These commands require ```git``` and ```conda``` available in the system. **Do note that the installation script will install mamba on your current environment, which shouldn't be a problem, as it is a superior installation software to conda.** To check if the installation was successful, run
+where ```X.X.X``` should be substituted by the version of MOSCA you intend to run (latest is ```1.4.0```, check them [here](https://github.com/iquasere/MOSCA/releases)). These commands require ```git``` and ```conda``` available in the system. **Do note that the installation script will install mamba on your current environment, which shouldn't be a problem, as it is a superior installation software to conda.** To check if the installation was successful, run
 ```
 mosca.py --version
 ```
