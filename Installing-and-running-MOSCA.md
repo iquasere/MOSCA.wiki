@@ -4,6 +4,7 @@ The suggested installation method for MOSCA is compiling it from source code. To
 ```
 git clone https://github.com/iquasere/MOSCA.git
 bash MOSCA/workflow/envs/install.bash
+conda activate mosca
 ```
 These commands require ```git``` and ```conda``` available in the system. **Do note that the installation script will install mamba on your current environment!** To check if the installation was successful, run
 ```
