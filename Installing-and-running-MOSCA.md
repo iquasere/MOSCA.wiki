@@ -1,12 +1,12 @@
 ## From source
 
-The suggested installation method for MOSCA is compiling it from source code. To install MOSCA from source code, run
+The suggested installation method for MOSCA is compiling it from source code. Installation of MOSCA requires ```mamba```, which can be installed with  ```conda install -c conda-forge mamba```. To install MOSCA from source code, run
 ```
 git clone https://github.com/iquasere/MOSCA.git
 bash MOSCA/workflow/envs/install.bash
 conda activate mosca
 ```
-These commands require ```git``` and ```conda``` available in the system. **Do note that the installation script will install mamba on your current environment!** To check if the installation was successful, run
+To check if the installation was successful, run
 ```
 mosca.py --version
 ```
