@@ -1,5 +1,3 @@
-This is the homepage of MOSCA's wiki!
-
 | Project and community | Installing and running MOSCA | Parameters of MOSCA | Partial runs | Technical documentation |
 |---|---|---|---|---|
 | <img src="https://github.com/iquasere/MOSCA/blob/master/wiki/community-icon.png" width="150"> | <img src="https://github.com/iquasere/MOSCA/blob/master/wiki/unpacking-icon.png" width="350"> | <img src="https://github.com/iquasere/MOSCA/blob/master/wiki/gear-icon.png" width="150"> | <img src="https://github.com/iquasere/MOSCA/blob/master/wiki/parts-icon.png" width="150"> | <img src="https://github.com/iquasere/MOSCA/blob/master/wiki/technical-icon.png" width="150"> |
