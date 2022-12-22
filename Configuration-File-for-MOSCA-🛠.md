@@ -1,17 +1,24 @@
-MOSCA offers many options for customizing its workflow. This customization is set through its two configuration files: the _config_ file, with configurations impacting the entire workflow, and the _experiments_ file, which contains metadata that is applied for each input dataset.
+MOSCA allows you to customize your analysis through a configuration file, written in JSON format. This configuration file specifies the parameters for the pipeline, such as input data and parameters of analysis.
 
-This configuration is primarily set through [MOSGUITO](https://iquasere.github.io/MOSGUITO/).
+## Obtaining the Configuration File 🌐
 
-This repo has also available a [config file](https://github.com/iquasere/MOSCA/blob/development/config/config.json), 
-which can be used for MOSCA as follows:
-```
-mosca.py --configfile config.json
-```
-The config file allows to customize MOSCA's workflow, but for the convenience of users, many typical decisions in MG and
-MT workflow are already automized. The customization, therefore, is only related to steps that are not yet well established
-in the field of MG (e.g. assembling data into contigs is still a controversial step that may lose information on data).
+To obtain the configuration file, you can visit [MOSGUITO](https://iquasere.github.io/MOSGUITO/) and follow these steps:
 
-Following are the options available in the config file, and the accepted values:
+1. Go to "Configurations" and select the general parameters of analysis. 
+
+2. The following three tabs - "UniProt columns", "UniProt databases" and "KEGG metabolic maps" - concern the selection of lists of columns and databases for which to obtain information from UniProt, and metabolic maps for which to represent genomic potential and gene expression.
+
+3. Set, in the "Experiments" tab, the information concerning your datasets. 
+
+    * "Files" - name of the files in the system where MOSCA will be run. Can link to folders, and can contain spaces. If those are short reads in paired-end format, input their filenames separated by a comma (",").
+    * "Sample" - files with the same "Sample" value are considered to belong to similar communities, and will be assembled and binned together. This allows to improve the quality of assembly/binning, but is not advised if communities are too different.
+    * "Data type" - "dna", "mrna" or "protein" - metagenomics, metatranscriptomics or metaproteomics - Whole Genome Shotgun or RNA-Seq Sequencings short reads, or LC-MS raw data (spectra).
+    * "Condition" - determines replicates for differential expression analysis - datasets with the same condition are considered replicates of each other. Only need to set it for "mrna" and "protein" datasets.
+    * "Name" - the name to output results concerning the dataset. If left blank, MOSCA will auto-determine a name.
+
+4. You can then save the file to your local machine by going back to "Configuration" and clicking "Download JSON".
+
+## Available Parameters 🔍
 
 |           Parameter          |                             Value                            | Description                                                                                                                                                                                                                   |
 |:----------------------------:|:------------------------------------------------------------:|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
