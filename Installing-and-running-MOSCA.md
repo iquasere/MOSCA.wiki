@@ -1,51 +1,48 @@
-## From source
+Installing and running MOSCA is easy! Follow these steps to get started:
 
-The suggested installation method for MOSCA is compiling it from source code. Installation of MOSCA requires ```mamba```, which can be installed with  ```conda install -c conda-forge mamba```. To install MOSCA from source code, run
+## Prerequisites 📋
+
+Before you can install and run MOSCA, you need to make sure you have [Mamba](https://anaconda.org/conda-forge/mamba) installed.
+
+## Installing the Pipeline 💾
+
+To install MOSCA, follow these steps:
+
+### 1. Get MOSCA's code
+
+Obtain the latest release (suggested) by checking the last version at the [releases page](https://github.com/iquasere/MOSCA/releases) and running
+```
+wget https://github.com/iquasere/MOSCA/archive/refs/tags/{VERSION}.zip
+unzip {VERSION}.zip
+``` 
+or clone the repository to your local machine:
 ```
 git clone https://github.com/iquasere/MOSCA.git
+```
+### 2. Run install script of MOSCA
+
+If you downloaded the latest release:
+```
+bash MOSCA-{VERSION}/workflow/envs/install.bash
+```
+If you cloned the repo:
+```
 bash MOSCA/workflow/envs/install.bash
-conda activate mosca
 ```
-To check if the installation was successful, run
-```
-mosca.py --version
-```
-If that command is over without error, you have successfully installed MOSCA!
+### 3. Activate MOSCA's environment
 
-## Using docker 
-
-To use MOSCA's biocontainer, Docker must first be installed.
-```
-sudo apt-get update
-sudo apt-get install docker-ce docker-ce-cli containerd.io
-```
-After having docker installed in the system, pull MOSCA's image from DockerHub.
-```
-docker pull iquasere/mosca
-```
-
-## Bioconda
-
-The primary installation distribution for MOSCA used to be the Bioconda package. The most recent version of MOSCA in Bioconda does not provide the functionalities added to the tool since it last could be updated there. To use MOSCA through Bioconda, an environment must be created containing all its dependencies, with 
-```
-conda create -n mosca -c conda-forge -c bioconda -c anaconda mosca
-```
-Activate the environment with 
 ```
 conda activate mosca
 ```
 
-### Installation with Mamba
+## Running the Pipeline 🏃‍♂️
 
-Because the conda solver may often not be capable of solving conflicts, installation with ```mamba``` may be necessary. Install MOSCA from Bioconda with mamba as following
+To check if MOSCA was properly installed, run:
 ```
-conda install -c conda-forge mamba
-mamba install mosca -c conda-forge -c bioconda -c anaconda
+mosca.py -v
 ```
-
-### MOSCA's biocontainer
-
-As per Bioconda's distribution, a Biocontainer is also available. Pull it with:
+To run MOSCA, use the following command:
 ```
-docker pull quay.io/biocontainers/mosca
+mosca.py -c config.json
 ```
+That's it! You're now ready to use MOSCA to analyze your meta-omics data. 🔍
