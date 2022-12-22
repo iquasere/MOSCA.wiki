@@ -1,32 +1,33 @@
-# Meta Omics Software for Community Analysis (MOSCA)
+To contribute to this project, we welcome pull requests and the raising of issues.
+We welcome contributions to the Meta-Omics Pipeline! There are two main ways to contribute: by creating pull requests or raising issues.
+Pull Requests 🔀
 
-**MOSCA** (portuguese for fly) is a pipeline designed for performing metagenomics (MG) and metatranscriptomics (MT) integrated data analyses, in a mostly local and fully automated workflow.
+If you have made changes to the code that you would like to propose for inclusion in the main project, you can create a pull request. This allows the project maintainers to review your changes and decide whether to merge them into the project.
 
-## Features
+To create a pull request, follow these steps:
 
-* **Preprocessing** where low quality regions of data are trimmed and reads less interest are removed. FastQC's reports are used to automatically set the parameters for the other tools. It includes:
-    * initial quality check with **FastQC**
-    * Illumina artificial sequences removal with **Trimmomatic**: based on **FastQC** reports, MOSCA will find the adapters file most approprita to the data
-    * rRNA removal with **SortMeRNA**: uses Pfam and SILVA databases as reference
-    * quality trimming with **Trimmomatic**: 
-        * another **FastQC** report will be generated after rRNA removal, and will be used to set the parameters for **Trimmomatic**'s hard trimmers (CROP and HEADCROP). This will ensure that the data will be reported as excellent by FastQC
-        * reads with less than 20 average quality or 100 nuleotides of length will also be removed
-    * final quality check with **FastQC** 
-* **Assembly** where MG trimmed reads will be assembled to partially reconstruct the original genomes in the samples. It includes:
-    * assembly with two possible assemblers - **MetaSPAdes** and **Megahit** - which will be used in a multi-kmer approach
-    * control over the quality of the contigs, with **MetaQUAST** reporting on several classical metrics (such as N50 and L50) and alignment of reads for estimating percentage of reads used in assembly, with **Bowtie2**
-* **Annotation** where proteins present in the contigs will be identified. It includes:
-    * gene calling with **FragGeneScan**
-    * annotation of identified ORFs with **DIAMOND**, using the **UniProt database** as reference - MOSCA only reports on the first annotation
-    * retrieval of diverse biological information with [**UPIMAPI**](https://anaconda.org/bioconda/UPIMAPI)
-    * functional annotation with [**reCOGnizer**](https://anaconda.org/bioconda/reCOGnizer), using the **COG database** as reference
-        * MOSCA automatically **generates new databases by the number of threads specified**, thus allowing for multithread annotation with **RPSBLAST**
-    * the quantification of each protein in MG data, by alignment of MG reads to the contigs using **Bowtie2** and quantification of reads to protein using **HTSeq-count**
-* **Binning** where the contigs are clustered into taxonomic units, to validate (or not) the annotation, and possibily help reconstructing genomes from the samples
-    * **MaxBin2** bins the contigs by tetranucleotide composition, relative abundance, and marker genes analysis
-    * the final bins are reported for their completeness - how many of the marker genes are present in each bin
-* **Metatranscriptomics analysis** where the expression of each identified gene is quantified. It includes:
-    * alignment of MT reads to the MG contigs with **Bowtie2**, and quantification of reads to protein using **HTSeq-count**
-    * differential gene expression and multisample comparison using **DESeq2**
-* **Normalization** of protein quantification for the final reports using **edgeR**
-* **Pathway representation** with [**KEGGCharter**](https://anaconda.org/bioconda/KEGGCharter), representing both the metabolic networks of most abundant taxa and expression levels of metabolic functions
+1. Fork the repository. This creates a copy of the repository under your own account.
+2. Clone the repository to your local machine.
+3. Create a new branch for your changes.
+4. Make your changes and commit them to your branch.
+5. Push your changes to your fork of the repository.
+6. Visit the original repository and click the "New pull request" button.
+7. Select your new branch as the source for the pull request.
+8. Review your changes and add any additional information that may be helpful for the project maintainers.
+9. Submit the pull request.
+
+The project maintainers will review your changes and either merge them into the project or request further changes before merging.
+Raising Issues 💡
+
+If you have found a bug or have an idea for a new feature, you can raise an issue to let the project maintainers know.
+
+To raise an issue, follow these steps:
+
+1. Visit the repository's "Issues" tab.
+2. Click the "New issue" button.
+3. Give your issue a descriptive title and add any additional details or examples in the description field.
+4. Click the "Submit new issue" button.
+
+The project maintainers will review your issue and take appropriate action.
+
+Thank you for considering contributing to the Meta-Omics Pipeline! Every contribution, no matter how small, helps us improve and make the pipeline even better. 🙌
