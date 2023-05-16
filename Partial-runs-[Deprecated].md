@@ -1,4 +1,4 @@
-**The instructions in this chapter only work with MOSCA up to version ```1.6.1```**
+**[Deprecated warning] The instructions in this chapter only work with MOSCA up to version ```1.6.1```. However, I'm leaving them here as someone might be interested in using this information.**
 
 You may not want to use the entire workflow of MOSCA. Here follow some interesting examples of tasks that are better executed running parts of MOSCA separately. The following commands assume you have installed MOSCA [as instructed](https://github.com/iquasere/MOSCA/wiki/Installing-and-running-MOSCA).
 
