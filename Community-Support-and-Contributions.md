@@ -36,7 +36,7 @@ Thank you for considering contributing to the Meta-Omics Pipeline! Every contrib
 
 ## Troubleshooting
 
-#### AttributeError: module 'lib' has no attribute 'X509_V_FLAG_CB_ISSUER_CHECK'
+** AttributeError: module 'lib' has no attribute 'X509_V_FLAG_CB_ISSUER_CHECK' **
 
 As indicated [here](https://stackoverflow.com/questions/73830524/attributeerror-module-lib-has-no-attribute-x509-v-flag-cb-issuer-check), run the following:
 ```
