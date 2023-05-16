@@ -1,5 +1,3 @@
-# Meta Omics Software for Community Analysis (MOSCA)
-
 | Project and community | Installing and running MOSCA | Parameters of MOSCA | Partial runs | Technical documentation |
 |---|---|---|---|---|
 | <img src="https://github.com/iquasere/MOSCA/blob/master/resources/wiki/community-red.png" width="150"> | <img src="https://github.com/iquasere/MOSCA/blob/master/resources/wiki/unpacking-red.png" width="350"> | <img src="https://github.com/iquasere/MOSCA/blob/master/resources/wiki/gear-red.png" width="150"> | <img src="https://github.com/iquasere/MOSCA/blob/master/resources/wiki/parts-red.png" width="150"> | <img src="https://github.com/iquasere/MOSCA/blob/master/resources/wiki/technical-red.png" width="150"> |
