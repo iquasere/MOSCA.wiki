@@ -1,3 +1,5 @@
+**The instructions in this chapter only work with MOSCA up to version ```1.6.1```**
+
 You may not want to use the entire workflow of MOSCA. Here follow some interesting examples of tasks that are better executed running parts of MOSCA separately. The following commands assume you have installed MOSCA [as instructed](https://github.com/iquasere/MOSCA/wiki/Installing-and-running-MOSCA).
 
 # Preprocess NGS reads
