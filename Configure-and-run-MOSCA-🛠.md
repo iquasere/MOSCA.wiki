@@ -35,8 +35,8 @@ These are all the parameters available for configuration in MOSCA. It might not 
 | do_assembly | boolean | ```true``` if MOSCA should do assembly, ```false``` otherwise. |
 | assembler | String | Name of assembler to use for iterative co-assembly of MG data. Possible values: ```metaspades```, ```megahit``` |
 | error_model | String | Name of error model for gene calling with FragGeneScan. Possible values are: ```sanger_5```, ```sanger_10```, ```454_10```, ```454_30```, ```illumina_5```, ```illumina_10``` if either Sanger, pyro- or Illumina sequencing reads are the input to gene calling. The term before the `_` denote the technology used, and the term after denote the percentage of reads that are expected to be wrongly called. Set to ```complete``` if assembly was performed. |
-| markerset | 40, 107 | Name of markerset to use for completeness/contamination estimation with CheckM over the contigs obtained with MaxBin2. |
-| download_uniprot | true, false | If UniProtKB (SwissProt + TrEMBL) is to be download. If true, will download to folder indicated with "resources_directory" parameter. |
+| markerset | String | Name of markerset to use for completeness/contamination estimation with CheckM over the contigs obtained with MaxBin2. `40` if Archaea are significantly present in the community, `107` if the study only concerns Bacteria |
+| download_uniprot | boolean | `true` if UniProtKB (SwissProt + TrEMBL) is to be downloaded, `false` if it is already downloaded. Will download to folder indicated with "resources_directory" parameter. |
 | diamond_database | String | Name of FASTA or DMND (DIAMOND formatted database) file to use as input for annotation with DIAMOND. If download UniProt parameter is "true", MOSCA will use downloaded UniProt database instead. |
 | diamond_max_target_seqs | Int | Number of matches to report for each protein from annotation with DIAMOND. |
 | download_cdd | true, false | If MOSCA should download CDD database through reCOGnizer. If it has already been downloaded, there is no need to do it again. CDD files will be stored at "resources_directory". |
