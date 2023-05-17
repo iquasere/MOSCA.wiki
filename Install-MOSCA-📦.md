@@ -1,14 +1,25 @@
-Installing and running MOSCA is easy! Follow these steps to get started:
+MOSCA should be installed from Bioconda. Alternatively, it can be compiled from the source code.
 
 ## Prerequisites 📋
 
-Before you can install and run MOSCA, you need to make sure you have [Mamba](https://anaconda.org/conda-forge/mamba) installed.
+Before you can install and run MOSCA, you need some [Anaconda](https://www.anaconda.com/download) distribution installed, and [mamba](https://anaconda.org/conda-forge/mamba). As an example, Miniconda and mamba can be installed in Linux with these commands:
+```
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+bash Miniconda3-latest-Linux-x86_64.sh
+conda install -c conda-forge mamba
+```
 
 ## Installing the Pipeline 💾
 
-To install MOSCA, follow these steps:
 
-### 1. Get MOSCA's code
+### From Bioconda
+
+To install MOSCA, simply run:
+```
+mamba install -c conda-forge -c bioconda mosca
+```
+
+### From source code
 
 Obtain the latest release (suggested) by checking the last version at the [releases page](https://github.com/iquasere/MOSCA/releases) and running
 ```
@@ -19,7 +30,6 @@ or clone the repository to your local machine:
 ```
 git clone https://github.com/iquasere/MOSCA.git
 ```
-### 2. Run install script of MOSCA
 
 If you downloaded the latest release:
 ```
@@ -29,8 +39,8 @@ If you cloned the repo:
 ```
 bash MOSCA/workflow/envs/install.bash
 ```
-### 3. Activate MOSCA's environment
 
+Finally, activate MOSCA's environment
 ```
 conda activate mosca
 ```
@@ -39,10 +49,12 @@ conda activate mosca
 
 To check if MOSCA was properly installed, run:
 ```
-mosca.py -v
+mosca -v
 ```
 To run MOSCA, use the following command:
 ```
-mosca.py -c config.json
+mosca -c config.json
 ```
+Where ```config.json``` must point to a MOSCA configuration file. Such file can be obtained at [MOSGUITO](https://iquasere.github.io/MOSGUITO/), and information on all parameters is available at the [respective page](https://github.com/iquasere/MOSCA/wiki/Configure-and-run-MOSCA-🛠).
+
 That's it! You're now ready to use MOSCA to analyze your meta-omics data. 🔍
