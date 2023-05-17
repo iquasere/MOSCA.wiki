@@ -1,6 +1,4 @@
-MOSCA was developed to perform metagenomics, metatranscriptomics and metaproteomics data analyses. It was built with Snakemake, and aims to perform all the major steps of meta-omics analyses, together with obtaining as much information as possible.
-
-A typical MOSCA workflow includes the following steps:
+MOSCA was developed to perform metagenomics, metatranscriptomics and metaproteomics data analyses. It was built with Snakemake, and aims to perform all the major steps of meta-omics analyses, together with obtaining as much information as possible. In MOSCA:
 
 ## 🧹🗑️ Preprocessing removes undesired reads and regions
 
@@ -13,9 +11,9 @@ Preprocessing combines the power of quality reports by FastQC with low quality r
 
 The final outputs of preprocessing are the preprocessed reads and the initial and final quality reports.
 
-## 🔗 Assembly
+## 🔗 Assembly reconstructs original genomes and transcripts
 
-Assembly reconstructs the original genomes and transcriptomes from where inputted reads were produced. It includes:
+Assembly reconstructs the original genomes and transcripts from where inputted reads were produced. It includes:
 * Assembly with either MetaSPAdes or Megahit - the choice is made by the user;
 * Contig quality control with MetaQUAST - for classic metrics such as N50 - and Bowtie2 - for reporting on the percentage of reads used in the assembly
 
@@ -23,31 +21,24 @@ Tipically, a minimum of 50 % of reads should be included in the assembly. Result
 
 The final outputs of assembly are the contigs and the corresponding quality reports.
 
-## 🗃️ Binning
+## 🗃️ Binning further reconstructs original genomes
 
-Binning groups contigs into distinct clusters based on their taxonomic origin. It includes:
+Binning groups contigs into distinct clusters based on their taxonomic origin. If it is successful enough, it may produce Metagenome-Assembled Genomes (MAGs). It includes:
 
 * Binning with MaxBin2, based on tetranucleotide composition, relative abundance, and marker genes analysis;
 * Bin quality control with CheckM.
 
 The final outputs of binning are the bins and the corresponding quality reports.
 
-## 🔍 Annotation
+## 🔍 Annotation identifies genes, and corresponding taxonomy and function
 
-* Gene calling with FragGeneScan
-* Annotation of identified ORFs with DIAMOND
-* Retrieval of diverse biological information with UPIMAPI
-* Functional annotation with reCOGnizer
-* Multithread annotation with RPSBLAST
-* Quantification of protein expression using Bowtie2 and HTSeq-count
+Annotation begins by identifying genes on the contigs or the preprocessed reads (if not performing assembly), and then annotates those genes with two complementary methods, based on both the whole sequences and the domains present in them. It includes:
 
-## 🧬 Metatranscriptomics Analysis
+* Gene calling with FragGeneScan;
+* Sequence-based homology annotation with [UPIMAPI](https://github.com/iquasere/UPIMAPI), against the UniProt database (or subsections of it);
+* Domain-based homology annotation with [reCOGnizer](https://github.com/iquasere/reCOGnizer), against multiple databases available at CDD: CDD itself, Protein Clusters, TIGRFAM, NCBIfam, Pfam, SMART, COG and KOG;
 
-* Alignment of MT reads to MG contigs with Bowtie2
-* Quantification of gene expression using HTSeq-count
-* Differential gene expression and multisample comparison using DESeq2
-* Normalization of protein quantification using edgeR
-* Pathway representation with KEGGCharter
+The final outputs of annotation are the identified genes, and taxonomic and functional characterization at the gene and sample levels, including EC numbers, COG classifications, taxonomy, among many many other fields of information.
 
 ## 📊 Metaproteomics Analysis
 
@@ -56,7 +47,19 @@ The final outputs of binning are the bins and the corresponding quality reports.
 * Peptide-to-spectrum matching
 * Normalization, imputation and differential protein expression analysis
 
-## 🗺️ Metabolic Maps Representation
+## 🧬 Quantification, normalization and differential expression analysis uncover communities' dynamics
 
-* Genomic potential
-* Differential expression
+Genomes abundance and gene expression are quantified by aligning MG and MT reads to genomes and genes obtained in MG, respectively. 
+
+* Alignment of MG reads to MG contigs with Bowtie2;
+* Alignment of MT reads to MG genes with Bowtie2 (if MT reads were inputted);
+* Normalization of MG and MT readcounts with edgeR - either TMM or RLE normalization methods can be used;
+* Normalization of MP spectracounts with Variance Stabilizing Normalization (if MP spectra were inputted);
+* Local Least Squares Imputation of missing MP quantification;
+* Differential gene or protein expression analysis with DESeq2 or Reproducibility-Optimized Test Statistics, respectively.
+
+The final outputs of these steps are the normalized quantifications, and the heatmaps and other plots from differential expression analysis.
+
+## 🗺️ Metabolic Maps representation allows to better understand communities' dynamics
+
+[KEGGCharter](https://github.com/iquasere/KEGGCharter) uses the information obtained in previous steps to represent genomic potential and different expression in metabolic maps from KEGG. The final outputs of KEGGCharter are additional functional information from KEGG, including EC numbers and KOs, and the maps, both representing genomic potential and representing differential gene/protein expression.
