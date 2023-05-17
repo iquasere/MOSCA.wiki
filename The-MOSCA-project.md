@@ -1,4 +1,4 @@
-## 🔍 Preprocessing
+## 🧹🗑️ Preprocessing
 
 * Initial quality check with FastQC
 * Illumina artificial sequences removal with Trimmomatic
@@ -6,12 +6,12 @@
 * Quality trimming with Trimmomatic
 * Final quality check with FastQC
 
-## 🔧 Assembly
+## 🔗 Assembly
 
 * Assembly with MetaSPAdes and Megahit
 * Contig quality control with MetaQUAST
 
-## 🔬 Annotation
+## 🔍 Annotation
 
 * Gene calling with FragGeneScan
 * Annotation of identified ORFs with DIAMOND
