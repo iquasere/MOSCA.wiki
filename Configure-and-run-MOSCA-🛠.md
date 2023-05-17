@@ -39,13 +39,22 @@ These are all the parameters available for configuration in MOSCA. It might not 
 | do_binning | boolean | `true` if binning is to be performed, `false` otherwise. |
 | do_iterative_binning | boolean | `true` if iterative binning is to be performed, `false` otherwise. |
 | split_gene_calling | int | In how many parts should the result of gene calling be split. Used to save disk space when DIAMOND is running, only needed if disk runs out of space. |
+| upimapi_database | string | Name of FASTA or DMND (DIAMOND formatted database) file to use as input for annotation with DIAMOND. If download UniProt parameter is "true", MOSCA will use downloaded UniProt database instead. |
+| upimapi_max_target_seqs| int | Number of matches to report for each protein from annotation with DIAMOND. |
+| upimapi_taxids | string | Comma-separated list of Tax IDs to build "taxids" database of UPIMAPI. It should contain all the Tax IDs of taxonomies present in datasets. |
 | upimapi_check_db | boolean | `true` if UniProtKB (SwissProt + TrEMBL) is to be downloaded, `false` if it is already downloaded. Will download to folder indicated with "resources_directory" parameter. |
-| diamond_database | string | Name of FASTA or DMND (DIAMOND formatted database) file to use as input for annotation with DIAMOND. If download UniProt parameter is "true", MOSCA will use downloaded UniProt database instead. |
-| diamond_max_target_seqs | int | Number of matches to report for each protein from annotation with DIAMOND. |
-| download_cdd | true, false | If MOSCA should download CDD database through reCOGnizer. If it has already been downloaded, there is no need to do it again. CDD files will be stored at "resources_directory". |
-| uniprot_columns | Comma-separated values | Columns to obtain information of through UniProt's ID mapping service. Options are available [here](https://www.uniprot.org/help/uniprotkb_column_names). |
-| uniprot_databases | Comma-separated values | Databases to obtain information of through UniProt's ID mapping service. Options are available [here](https://www.uniprot.org/docs/dbxref) (the "Abbrev" part). |
-| normalization_method | TMM, RLE | Method to use for normalization. |
-| keggcharter_maps | Comma-separated values | IDs of metabolic maps where to chart information. Maps will be generated with genomic potential represented if MG data is available, and gene/protein expression if MT/MP data is available, respectively. |
-| keggcharter_taxa_level | SPECIES, GENUS, FAMILY, ORDER, CLASS, PHYLUM, SUPERKINGDOM | The taxonomic level to represent with KEGGCharter. If above SPECIES, KEGGCharter will represent group information and represent is as such for each taxonomic group. |
-| keggcharter_number_of_taxa | int, ideally under 11 | How many of the most abundant taxa should be represented with KEGGCharter |
+| uniprot_columns | list | Columns to obtain information of through UniProt's ID mapping service. Options are available [here](https://www.uniprot.org/help/return_fields). |
+| download_cdd_resources | boolean | ``true` if reCOGnizer should download resources, `false` otherwise. |
+| recognizer_databases | list | Databases to obtain information from with reCOGnizer. |
+| normalization_method | string | `TMM` (Trimmed Mean of the M-values), `RLE` (Relative Log Expression) or `VSN` (Variance Stabilizing Normalization) method to use for normalization. |
+| minimum_differential_expression | float | DESeq2's differential comparison significance is calculated for a specific ratio. This sets the value for which the null hypothesis will be calculated. |
+| metaproteomics_add_reference_proteomes | boolean | `true` if reference proteomes of identified taxa should be added to the MP database, `false` otherwise. |
+| reference_proteomes_taxa_level | string | One of `SUPERKINGDOM`, `PHYLUM`, `CLASS`, `ORDER`, `FAMILY`, `GENUS`, `SPECIES` to download reference reference proteomes from for MP database. |
+| use_crap | boolean | `true` if [cRAP](https://www.thegpm.org/crap/) should be added to MP database, `false` otherwise. |
+| proteomics_contaminants_database | string | To set a different contaminants database instead of cRAP. |
+| protease | string | If `Trypsin`, will consider pig's trypsin as protease, and add Trypsin's sequence to MP database. |
+| protease file | string | If not using Trypsin as protease, specify the path to the FASTA file of the protease. |
+| false_discovery_rate | float | What local FDR to consider when selecting PSMs in protein inference. |
+| keggcharter_taxa_level | string | The taxonomic level to represent with KEGGCharter. Choose one of `SPECIES`, `GENUS`, `FAMILY`, `ORDER`, `CLASS`, `PHYLUM` or `SUPERKINGDOM` |
+| keggcharter_number_of_taxa | int | How many of the most abundant taxa should be represented with KEGGCharter, ideally set under 11 |
+| keggcharter_maps | list | IDs of metabolic maps where to chart information. Maps will be generated with genomic potential represented if MG data is available, and gene/protein expression if MT/MP data is available, respectively. |
