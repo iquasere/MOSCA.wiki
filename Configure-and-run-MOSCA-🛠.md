@@ -44,7 +44,7 @@ These are all the parameters available for configuration in MOSCA. It might not 
 | upimapi_taxids | string | Comma-separated list of Tax IDs to build "taxids" database of UPIMAPI. It should contain all the Tax IDs of taxonomies present in datasets. |
 | upimapi_check_db | boolean | `true` if UniProtKB (SwissProt + TrEMBL) is to be downloaded, `false` if it is already downloaded. Will download to folder indicated with "resources_directory" parameter. |
 | uniprot_columns | list | Columns to obtain information of through UniProt's ID mapping service. Options are available [here](https://www.uniprot.org/help/return_fields). |
-| download_cdd_resources | boolean | ``true` if reCOGnizer should download resources, `false` otherwise. |
+| download_cdd_resources | boolean | `true` if reCOGnizer should download resources, `false` otherwise. |
 | recognizer_databases | list | Databases to obtain information from with reCOGnizer. |
 | normalization_method | string | `TMM` (Trimmed Mean of the M-values), `RLE` (Relative Log Expression) or `VSN` (Variance Stabilizing Normalization) method to use for normalization. |
 | minimum_differential_expression | float | DESeq2's differential comparison significance is calculated for a specific ratio. This sets the value for which the null hypothesis will be calculated. |
