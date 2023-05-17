@@ -48,7 +48,8 @@ These are all the parameters available for configuration in MOSCA. It might not 
 | recognizer_databases | list | Databases to obtain information from with reCOGnizer. |
 | normalization_method | string | `TMM` (Trimmed Mean of the M-values), `RLE` (Relative Log Expression) or `VSN` (Variance Stabilizing Normalization) method to use for normalization. |
 | minimum_differential_expression | float | DESeq2's differential comparison significance is calculated for a specific ratio. This sets the value for which the null hypothesis will be calculated. |
-| metaproteomics_add_reference_proteomes | boolean | `true` if reference proteomes of identified taxa should be added to the MP database, `false` otherwise. |
+| metaproteomics_add_
+reference_proteomes | boolean | `true` if reference proteomes of identified taxa should be added to the MP database, `false` otherwise. |
 | reference_proteomes_taxa_level | string | One of `SUPERKINGDOM`, `PHYLUM`, `CLASS`, `ORDER`, `FAMILY`, `GENUS`, `SPECIES` to download reference reference proteomes from for MP database. |
 | use_crap | boolean | `true` if [cRAP](https://www.thegpm.org/crap/) should be added to MP database, `false` otherwise. |
 | proteomics_contaminants_database | string | To set a different contaminants database instead of cRAP. |
