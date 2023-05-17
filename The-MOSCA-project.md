@@ -42,14 +42,19 @@ The final outputs of annotation are the identified genes, and taxonomic and func
 
 ## 📊 Metaproteomics Analysis
 
-* Conversion of raw spectra to mzML
-* Construction of a reference database
-* Peptide-to-spectrum matching
-* Normalization, imputation and differential protein expression analysis
+Metaproteomics analysis builds a MP database with all proteins possibly present in the datasets to serve as reference for Peptide-to-Spectrum matching (PSM) with inputted MP spectra. Protein inference and quantification is then performed from the results of the PSM. It includes:
+
+* Conversion of spectra in raw formats to Mascot Generic Format (MGF);
+* Construction of the first MP database, by joining MG genes, reference proteomes downloaded for the taxonomies identified, protease sequence and cRAP database;
+* A first round of PSM with SearchCLI, where spectra are aligned against the first MP database;
+* Construction of the second MP database, where only proteins that got matched to at least one PSM are included, followed by a second round of PSM with SearchCLI;
+* Protein inference and quantification with Peptide-Shaker.
+
+The final output of metaproteomics analysis is the raw spectracounts, obtained from parsing Peptide-Shaker's reports.
 
 ## 🧬 Quantification, normalization and differential expression analysis uncover communities' dynamics
 
-Genomes abundance and gene expression are quantified by aligning MG and MT reads to genomes and genes obtained in MG, respectively. 
+Genomes abundance and gene expression are quantified by aligning MG and MT reads to genomes and genes obtained in MG, respectively.
 
 * Alignment of MG reads to MG contigs with Bowtie2;
 * Alignment of MT reads to MG genes with Bowtie2 (if MT reads were inputted);
